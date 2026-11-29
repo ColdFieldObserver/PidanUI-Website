@@ -6,9 +6,9 @@
 
 ![Last Commit](https://img.shields.io/github/last-commit/PidanEggyTeam/PidanUI-Website?label=Last%20Commit)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.7.0-00DC82?logo=Nuxt&logoColor=white)](https://nuxt.com/)
-[![Vue](https://img.shields.io/badge/Vue-3.5.45-4FC08D?logo=Vue.js&logoColor=white)](https://cn.vuejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vue](https://img.shields.io/badge/Vue-3.5.46-4FC08D?logo=Vue.js&logoColor=white)](https://cn.vuejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-orange)
 
 PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + TypeScript + Tailwind CSS 构建，通过 `nuxi generate` 静态生成（SSG）后以 assets-only Worker 的形式部署到 Cloudflare Workers。
@@ -28,9 +28,9 @@ PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + Type
 
 ## 技术栈
 
-- [Nuxt 4](https://nuxt.com/)（Nitro 预渲染 + SSG，`nitro.prerender.failOnError: true`）
+- [Nuxt 4.7](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`）
 - [@nuxt/content v3](https://content.nuxt.com/)（Markdown 内容库，MDC + Shiki 双主题）
-- [TypeScript](https://www.typescriptlang.org/)
+- [Vue 3.5 / Vue Router 5](https://cn.vuejs.org/)、[TypeScript 7](https://www.typescriptlang.org/)（正式版，lint 用 [oxlint](https://oxc.rs/docs/guide/usage/linter.html) 而非 ESLint，`pnpm typecheck` 走 `tsconfig.check.json`）
 - [Nuxt UI v4](https://ui.nuxt.com/)（组件层：`UHeader` / `UFooter` / `UPageHero` / `UPageSection` / `UPageCard` / `UBlogPost` / `UPage` / `UPageAnchors` / `UModal` / `UCollapsible` / `USkeleton` 等，主题色映射到站点品牌色板）
 - [Tailwind CSS v4](https://tailwindcss.com/)（`@theme` 设计令牌 + 工具类；**启用 Preflight**，项目只在 `base.css` 保留主题变量与少量基线）
 - [KaTeX](https://katex.org/)（数学公式）
@@ -59,6 +59,7 @@ PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + Type
 4. `pnpm dev` 启动开发服务器（默认 `http://localhost:3000`）
 5. `pnpm build` = `nuxi generate` + 生成根目录 `sitemap.xml` + 注入自包含字体 + 产物校验（`scripts/verify-output.mjs`），静态产物输出在 **`.output/public`**
 6. `pnpm preview` 用 `wrangler dev` 按 Cloudflare 的规则预览产物；`pnpm deploy` 构建并发布到 Cloudflare Workers
+7. 提交前可本地跑 `pnpm lint`（oxlint）、`pnpm typecheck`（`tsc`，只查 `shared/` 与 `build/`）、`pnpm format:check`（Prettier）；CI 把它们拆成 `check.yml` 与 `prettier.yml` 两个互不阻塞的流程
 
 > [!TIP]
 > 如果 `npm install` 安装较慢，可先执行 `npm config set registry https://registry.npmmirror.com` 切换至镜像源。
@@ -109,7 +110,7 @@ PidanUI 并非 EggyUI 的官方分支，而是一个在 EggyUI 项目经历分�
 
 ## 部署方式
 
-本网站以 **Cloudflare Workers Static Assets**（assets-only，没有 Worker 脚本）的形式对外提供服务。`wrangler.jsonc` 固定了资产目录（`.output/public`）、404 页与 HTML 处理规则，维护者执行 `pnpm deploy` 即完成「`nuxi generate` → 字体灌注 → `wrangler deploy`」。`public/_headers` 负责响应头：`/giscus/*` 补 `Access-Control-Allow-Origin: *`（giscus iframe 跨源拉取皮肤，Workers 静态资源默认不带 CORS 头），`_nuxt` 与 `fonts` 走长缓存。站点没有后端，所有内容以静态资源形式存在，更新时需重新构建并部署。不再使用 GitHub Pages（仓库里没有 Pages 部署流水线；`.github/workflows/lint.yml` 只做 ESLint / Prettier / 构建校验）。
+本网站以 **Cloudflare Workers Static Assets**（assets-only，没有 Worker 脚本）的形式对外提供服务。`wrangler.jsonc` 固定了资产目录（`.output/public`）、404 页与 HTML 处理规则，维护者执行 `pnpm deploy` 即完成「`nuxi generate` → 字体灌注 → `wrangler deploy`」。`public/_headers` 负责响应头：`/giscus/*` 补 `Access-Control-Allow-Origin: *`（giscus iframe 跨源拉取皮肤，Workers 静态资源默认不带 CORS 头），`_nuxt` 与 `fonts` 走长缓存。站点没有后端，所有内容以静态资源形式存在，更新时需重新构建并部署。不再使用 GitHub Pages（仓库里没有 Pages 部署流水线；`.github/workflows/check.yml` 做 oxlint / tsc / 构建校验，`prettier.yml` 单独做格式校验，两者互不阻塞）。
 
 ## 许可证
 
