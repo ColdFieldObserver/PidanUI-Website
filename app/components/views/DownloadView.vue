@@ -32,6 +32,15 @@ import { isBlankLink } from '~/data/socialLinks';
       </template>
     </UPageHeader>
 
+    <UAlert
+      class="mb-12"
+      variant="soft"
+      color="primary"
+      icon="i-lucide-triangle-exclamation-point"
+      title="下载须知"
+      description="由于 123 云盘最近调整了免费用户的使用政策，本页面提供的系统镜像的下载可能会受到限制。我们正在考虑提供第二下载源（镜像源）。"
+    />
+
     <EmptyState v-if="DOWNLOAD_META.length === 0" text="暂无版本信息" />
 
     <!-- 逐个版本一张卡片：宣传图通栏 + 标题/版本 + 描述 + 体积·日期 + 下载按钮。
@@ -95,7 +104,7 @@ import { isBlankLink } from '~/data/socialLinks';
               variant="soft"
               color="primary"
               icon="i-lucide-download"
-              label="下载（镜像源）"
+              label="镜像源下载"
             />
           </div>
         </div>

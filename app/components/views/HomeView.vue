@@ -110,7 +110,7 @@ const showMarquee = computed(() => marqueeActive.value && !isNarrow.value);
     <!-- 重要说明 -->
     <UAlert
       class="mb-12"
-      color="info"
+      color="neutral"
       variant="soft"
       icon="i-lucide-info"
       title="温馨提示"
