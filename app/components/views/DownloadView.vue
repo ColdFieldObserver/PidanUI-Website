@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { PROMO_IMAGE } from '~/data/home';
 import { DOWNLOAD_META } from '~/data/downloads';
+import { isBlankLink } from '~/data/socialLinks';
 </script>
 
 <template>
@@ -50,7 +52,7 @@ import { DOWNLOAD_META } from '~/data/downloads';
         <div class="aspect-[16/9] w-full overflow-hidden bg-muted">
           <SafeImage
             class="h-full w-full object-cover"
-            :src="v.coverUrl"
+            :src="isBlankLink(v.coverUrl) ? PROMO_IMAGE : v.coverUrl"
             :alt="`${v.type} 宣传图`"
             width="960"
             height="540"

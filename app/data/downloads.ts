@@ -7,7 +7,7 @@ export interface DownloadMeta {
   fileSize: string;
   updateDate: string;
   description: string;
-  coverUrl: string;
+  coverUrl?: string;
   downloadUrl: string;
   mirrorDownloadUrl?: string;
 }
