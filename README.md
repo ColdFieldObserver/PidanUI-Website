@@ -45,7 +45,7 @@ PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + Type
 ## 数据文件
 
 - `content/posts/*.md` —— 全部文章（唯一内容源），frontmatter 字段见 `content.config.ts`。
-- `app/data/download.json` —— PidanUI 版本清单，用于下载页的版本列表展示，构建时随 SSG 固化。
+- `app/data/downloads.ts` —— PidanUI 版本清单（`DownloadMeta` 接口 + `DOWNLOAD_META` 常量），供下载页展示版本卡片；已不再用 JSON。
 - `app/data/nav.ts` —— 主导航项（顶栏与移动端下拉面板共用）。
 - `app/data/home.ts` / `app/data/team.ts` / `app/data/about.ts` —— 首页特性与社区入口、开发人员占位数据、关于页文案与锚点。
 - `app/data/socialLinks.ts` —— 底栏「关注我们」的渠道列表。

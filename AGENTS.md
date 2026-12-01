@@ -84,7 +84,7 @@ app/                                  # srcDir
 │  ├─ views/                          # 13 个页面视图 + 共用外壳 ListView
 │  └─ *.vue                           # SiteHeader / SiteFooter / PostCard / CardGrid / AboutSection …
 ├─ composables/                       # usePosts / useSearch / useTheme / useNav / usePageProgress …
-├─ data/                              # download.json / nav.ts / home.ts / team.ts / about.ts / socialLinks.ts
+├─ data/                              # downloads.ts（DOWNLOAD_META）/ nav.ts / home.ts / team.ts / about.ts / socialLinks.ts
 ├─ utils/base.ts                      # withBase 垫片（自动导入）
 └─ assets/styles/                     # main.css（入口）/ tokens.css / base.css / prose.css / animation.css
 content/posts/*.md                    # 文章（唯一内容源）
