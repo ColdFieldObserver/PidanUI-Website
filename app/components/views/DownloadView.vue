@@ -1,13 +1,7 @@
 <script setup lang="ts">
-import { downloadMeta } from '~/data';
 import { PROMO_IMAGE } from '~/data/home';
-
-// 数据来自构建期打包的本地模块（downloadMeta），运行时不发起任何网络请求。
-// 版式：页头（标题 + 说明 + 通用信息）之后，每个版本一张卡片
-// （宣传图 + 版本信息 + 下载按钮），全部静态展开（旧版的手风琴已移除）。
-const title = downloadMeta.title || '下载';
-const overallDesc = downloadMeta.description || '';
-const versions = downloadMeta.versions?.length ? downloadMeta.versions : null;
+import { DOWNLOAD_META } from '~/data/downloads';
+import { isBlankLink } from '~/data/socialLinks';
 </script>
 
 <template>
@@ -15,10 +9,10 @@ const versions = downloadMeta.versions?.length ? downloadMeta.versions : null;
     <!-- UPageHeader 默认标题是 h1；这里把内建 title 降级为 div，真正的 h1 由 PageTitle 供给 -->
     <UPageHeader :as="{ title: 'div' }" class="list-head">
       <template #title>
-        <PageTitle :title="title" />
+        <PageTitle title="下载 PidanUI" />
       </template>
-      <template v-if="overallDesc" #description>
-        <p>{{ overallDesc }}</p>
+      <template #description>
+        <p>选择适合你的版本，建议根据实际需求选择。</p>
       </template>
       <template #links>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-dimmed">
@@ -30,28 +24,28 @@ const versions = downloadMeta.versions?.length ? downloadMeta.versions : null;
             <UIcon name="i-lucide-shield-check" class="size-4" aria-hidden="true" />
             非盈利 · 禁止商用
           </span>
-          <span v-if="versions" class="flex items-center gap-1.5">
+          <span class="flex items-center gap-1.5">
             <UIcon name="i-lucide-package" class="size-4" aria-hidden="true" />
-            共 {{ versions.length }} 个版本
+            共 {{ DOWNLOAD_META.length }} 个版本
           </span>
         </div>
       </template>
     </UPageHeader>
 
-    <EmptyState v-if="!versions" text="暂无版本信息" />
+    <EmptyState v-if="DOWNLOAD_META.length === 0" text="暂无版本信息" />
 
     <!-- 逐个版本一张卡片：宣传图通栏 + 标题/版本 + 描述 + 体积·日期 + 下载按钮。
          列数与新闻卡片同一套规则（UPageGrid 的 auto-fill + --grid-min） -->
     <UPageGrid v-else class="mt-6">
       <article
-        v-for="(v, i) in versions"
+        v-for="(v, i) in DOWNLOAD_META"
         :key="v.id || i"
         class="flex flex-col overflow-hidden rounded-xl border border-ink-300/60 transition-[border-color,box-shadow] duration-200 hover:border-brand-600/40 hover:shadow-card dark:border-default"
       >
         <div class="aspect-[16/9] w-full overflow-hidden bg-muted">
           <SafeImage
             class="h-full w-full object-cover"
-            :src="v.image || PROMO_IMAGE"
+            :src="v.coverUrl || PROMO_IMAGE"
             :alt="`${v.type || '版本'} 宣传图`"
             width="960"
             height="540"
@@ -83,16 +77,26 @@ const versions = downloadMeta.versions?.length ? downloadMeta.versions : null;
             </div>
 
             <UButton
-              v-if="v.downloadUrl"
-              :to="v.downloadUrl"
+              :href="!isBlankLink(v.downloadUrl) ? v.downloadUrl : 'https://example.com/'"
               target="_blank"
               rel="noopener"
               variant="soft"
               color="primary"
               icon="i-lucide-download"
-              label="下载"
+              :label="!isBlankLink(v.downloadUrl) ? '下载' : '暂无链接'"
+              :disabled="isBlankLink(v.downloadUrl)"
             />
-            <UButton v-else variant="outline" color="neutral" disabled label="暂无链接" />
+
+            <UButton
+              v-if="!isBlankLink(v.mirrorDownloadUrl)"
+              :href="v.mirrorDownloadUrl"
+              target="_blank"
+              rel="noopener"
+              variant="soft"
+              color="primary"
+              icon="i-lucide-download"
+              label="下载（镜像源）"
+            />
           </div>
         </div>
       </article>
