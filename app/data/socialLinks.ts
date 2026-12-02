@@ -1,6 +1,12 @@
 /**
  * 底栏的社交链接及友情链接列表。新增 / 调整渠道只需编辑本文件后重新构建发布。
  */
+
+/** 实用方法：判断链接是否为空 */
+export function isBlankLink(link: string | null | undefined): boolean {
+  return link == undefined || link.trim() === '';
+}
+
 export interface SocialLink {
   /** 站点名 */
   name?: string;

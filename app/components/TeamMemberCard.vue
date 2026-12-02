@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import type { TeamMember } from '~/data/team';
+import { isBlankLink } from '~/data/socialLinks';
 
 // 首页「开发人员」的一张成员卡片。
 // 宽度固定 + shrink-0：卡片会被放进 UMarquee 或横向滚动容器，
 // 任何一侧允许收缩都会让头像被压扁。
 defineProps<{ member: TeamMember & { avatar: string } }>();
-
-function isBlankLink(link: string | undefined): boolean {
-  return link == undefined || link.trim() === '';
-}
 </script>
 
 <template>
