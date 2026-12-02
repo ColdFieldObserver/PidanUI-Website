@@ -42,6 +42,6 @@ export const DOWNLOAD_META: DownloadMeta[] = [
     description: 'PidanUI的前身，EggyUI Finale Mini是其最后一个版本。',
     coverUrl: 'https://img.remit.ee/i/zI8bP9bB5wCu',
     downloadUrl: 'https://1843695941.share.123pan.cn/123pan/BWy7Td-Kw7l3',
-    // mirrorDownloadUrl: 'https://pan.baidu.com/share/init?surl=Qi2p2hVmeIxIAlU4CB1QKg&pwd=eggy',
+    mirrorDownloadUrl: 'https://pan.baidu.com/share/init?surl=Qi2p2hVmeIxIAlU4CB1QKg&pwd=eggy',
   },
 ];
