@@ -23,9 +23,3 @@ minimumReleaseAgeExclude:
   - '@vue/server-renderer@3.5.45'
   - '@vue/shared@3.5.45'
   - vue@3.5.45
-
-# @nuxt/icon 2.6.3 用弃用的 addCustomTab 注册 devtools 图标 tab，构建报 NDT_DEP_0005；
-# 改用 onDevtoolsReady((ctx) => ctx.docks.register(...))，与 EggyResHub-Website 保持一致。
-# 升级 @nuxt/icon 后若补丁不再适用，重新生成即可（pnpm patch @nuxt/icon@<版本>）。
-patchedDependencies:
-  '@nuxt/icon@2.6.3': patches/@nuxt__icon@2.6.3.patch
