@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { buildRoutes } from './build/post-index.ts';
 import { rehypeExternalLinksBlank } from './build/rehype-external-links.ts';
+import { SVG_ICONS } from './shared/icons.ts';
 
 // ============================================================
 // PidanUI 官网 · Nuxt 站点配置
@@ -138,58 +139,7 @@ export default defineNuxtConfig({
       // 新增动态图标时同步这里。
       // 按字母序排列、去重：这里的每一条都应能在模板或 app/data 里找到
       // 对应引用（静态字面量的图标由 scan 自动收录，无需重复登记）。
-      icons: [
-        'lucide:arrow-left',
-        'lucide:arrow-right',
-        'lucide:arrow-up',
-        'lucide:arrow-up-right',
-        'lucide:boxes',
-        'lucide:calendar-days',
-        'lucide:chevron-down',
-        'lucide:chevron-left',
-        'lucide:chevron-right',
-        'lucide:circle-help',
-        'lucide:download',
-        'lucide:feather',
-        'lucide:folder',
-        'lucide:folder-git-2',
-        'lucide:git-branch',
-        'lucide:git-pull-request',
-        'lucide:globe',
-        'lucide:globe-code',
-        'lucide:hard-drive',
-        'lucide:hash',
-        'lucide:house',
-        'lucide:info',
-        'lucide:layers',
-        'lucide:lightbulb',
-        'lucide:menu',
-        'lucide:messages-square',
-        'lucide:monitor',
-        'lucide:moon',
-        'lucide:newspaper',
-        'lucide:package',
-        'lucide:repeat',
-        'lucide:rotate-ccw',
-        'lucide:rss',
-        'lucide:scale',
-        'lucide:search',
-        'lucide:share-2',
-        'lucide:shield-check',
-        'lucide:snowflake',
-        'lucide:sparkles',
-        'lucide:star',
-        'lucide:sun',
-        'lucide:sun-moon',
-        'lucide:triangle-alert',
-        'lucide:x',
-        'simple-icons:atomgit',
-        'simple-icons:bilibili',
-        'simple-icons:github',
-        'simple-icons:tencentqq',
-        'simple-icons:windows',
-        'simple-icons:wordpress',
-      ],
+      icons: SVG_ICONS,
     },
   },
 

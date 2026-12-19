@@ -52,14 +52,24 @@ export const FRIEND_LINKS: SocialLink[] = [
     icon: 'i-lucide-globe',
   },
   {
-    name: 'OpenPidanUI 官网',
-    url: 'https://open.pidanui.eggycore.top',
-    icon: 'i-lucide-globe-code',
+    name: '蛋仔资源站',
+    url: 'https://eggyreshub.skystarlight.top',
+    icon: 'i-lucide-archive',
+  },
+  {
+    name: '皮蛋镜像站',
+    url: 'https://link3.cc/eggycore',
+    icon: 'i-lucide-archive',
   },
   {
     name: 'EggyUI / PidanUI 文档站',
     url: 'https://eggyuidocs.wordpress.com',
     icon: 'i-simple-icons-wordpress',
+  },
+  {
+    name: 'EggyHub',
+    url: 'https://eggyhub.top',
+    icon: 'i-lucide-tool-case',
   },
   {
     name: 'BSOD-MEMZ的个人基地',
@@ -75,5 +85,10 @@ export const FRIEND_LINKS: SocialLink[] = [
     name: '冷域观者的个人网站',
     url: 'https://coldfield.skystarlight.top',
     icon: 'i-lucide-snowflake',
+  },
+  {
+    name: '快乐的泡泡的个人网站',
+    url: 'https://kldpp.mysxl.cn',
+    icon: 'i-lucide-globe',
   },
 ];

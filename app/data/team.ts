@@ -40,6 +40,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     personWebsiteLink: 'https://cn-rbl.github.io',
   },
   {
+    name: '大毛',
+    role: '维护、制作镜像及PE',
+    avatar: 'https://img.remit.ee/i/oy4aJoEu9QCS',
+  },
+  {
     name: '一个玩VM和MC的ZSS',
     role: '维护、制作镜像',
     avatar: 'https://img.remit.ee/i/1clKA5VvPmin',
@@ -53,12 +58,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bilibiliLink: 'https://space.bilibili.com/3493144343612119',
     githubLink: 'https://github.com/Gada-Pidan',
     personWebsiteLink: 'https://link3.cc/eggycore',
-  },
-  {
-    name: '昶',
-    role: '技术指导',
-    avatar: 'https://img.remit.ee/i/r4nWy3kZl6qn',
-    bilibiliLink: 'https://space.bilibili.com/1714708262',
   },
   {
     name: '冒泡の狼小蓝',

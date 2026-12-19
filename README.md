@@ -7,7 +7,7 @@
 ![Last Commit](https://img.shields.io/github/last-commit/PidanEggyTeam/PidanUI-Website?label=Last%20Commit)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.7.1-00DC82?logo=Nuxt&logoColor=white)](https://nuxt.com/)
 [![Vue](https://img.shields.io/badge/Vue-3.5.47-4FC08D?logo=Vue.js&logoColor=white)](https://cn.vuejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-orange)
 
@@ -28,7 +28,7 @@ PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + Type
 
 ## 技术栈
 
-- [Nuxt 4.7](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`）
+- [Nuxt 4.7.1](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`）
 - [@nuxt/content v3](https://content.nuxt.com/)（Markdown 内容库，MDC + Shiki 双主题）
 - [Vue 3.5 / Vue Router 5](https://cn.vuejs.org/)、[TypeScript 7](https://www.typescriptlang.org/)（正式版，lint 用 [oxlint](https://oxc.rs/docs/guide/usage/linter.html) 而非 ESLint，`pnpm typecheck` 走 `tsconfig.check.json`）
 - [Nuxt UI v4](https://ui.nuxt.com/)（组件层：`UHeader` / `UFooter` / `UPageHero` / `UPageSection` / `UPageCard` / `UBlogPost` / `UPage` / `UPageAnchors` / `UModal` / `UCollapsible` / `USkeleton` 等，主题色映射到站点品牌色板）
@@ -53,7 +53,7 @@ PidanUI 项目的官方网站，使用 Nuxt 4 + @nuxt/content + Nuxt UI 4 + Type
 
 ## 构建步骤
 
-1. [下载并安装 Node.js](https://nodejs.org/zh-cn)（建议 22 LTS）
+1. [下载并安装 Node.js](https://nodejs.org/zh-cn)（建议使用最新版本）
 2. 安装 `pnpm`：`npm install -g pnpm`（`pnpm --version` 可验证）
 3. 在项目文件夹下执行 `pnpm install`
 4. `pnpm dev` 启动开发服务器（默认 `http://localhost:3000`）
